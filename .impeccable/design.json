@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T16:14:58+00:00",
+  "title": "Design System: Refugio MBH",
+  "extensions": {
+    "colorMeta": {
+      "bosque-950": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Night",
+        "canonical": "#0b140f",
+        "tonalRamp": [
+          "#19241e",
+          "#2d4337",
+          "#426b54",
+          "#559672",
+          "#78b091",
+          "#a1c4b1",
+          "#c8dad0",
+          "#eaf0ed"
+        ]
+      },
+      "bosque-900": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Ground",
+        "canonical": "#0f1a14",
+        "tonalRamp": [
+          "#1a231e",
+          "#2e4337",
+          "#446a55",
+          "#579373",
+          "#7aae92",
+          "#a2c3b1",
+          "#c9d9d0",
+          "#ebf0ed"
+        ]
+      },
+      "bosque-800": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Shade",
+        "canonical": "#15241b",
+        "tonalRamp": [
+          "#1a231e",
+          "#2e4236",
+          "#446a53",
+          "#58936f",
+          "#7aae8f",
+          "#a3c2af",
+          "#c9d9d0",
+          "#ebf0ed"
+        ]
+      },
+      "bosque-700": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Leaf",
+        "canonical": "#1f3327",
+        "tonalRamp": [
+          "#1a231e",
+          "#2f4236",
+          "#456853",
+          "#5a9170",
+          "#7cac8f",
+          "#a4c1b0",
+          "#cad8d0",
+          "#ebefed"
+        ]
+      },
+      "bosque-600": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Moss",
+        "canonical": "#2c4535",
+        "tonalRamp": [
+          "#1b231d",
+          "#304136",
+          "#476752",
+          "#5c8e6e",
+          "#7eaa8e",
+          "#a5c0af",
+          "#cbd8cf",
+          "#ebefed"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Guestbook Paper",
+        "canonical": "#efe6d4",
+        "tonalRamp": [
+          "#272116",
+          "#4a3e26",
+          "#776236",
+          "#a98642",
+          "#c1a367",
+          "#cebc97",
+          "#dfd6c3",
+          "#f1efe9"
+        ]
+      },
+      "papel-2": {
+        "role": "neutral",
+        "displayName": "Folded Paper",
+        "canonical": "#e4d8c0",
+        "tonalRamp": [
+          "#262117",
+          "#483d29",
+          "#73603a",
+          "#a28448",
+          "#bba16d",
+          "#caba9b",
+          "#ddd5c5",
+          "#f1eee9"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f3ecdf",
+        "tonalRamp": [
+          "#272117",
+          "#4a3d26",
+          "#776036",
+          "#a88542",
+          "#c0a168",
+          "#cebb97",
+          "#dfd5c4",
+          "#f1eee9"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Ink Green",
+        "canonical": "#17231b",
+        "tonalRamp": [
+          "#1b221d",
+          "#304035",
+          "#486552",
+          "#5e8d6e",
+          "#80a88d",
+          "#a6bfae",
+          "#cbd7cf",
+          "#ebefed"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4a5a4c",
+        "tonalRamp": [
+          "#1d201d",
+          "#343c35",
+          "#505e51",
+          "#6a806d",
+          "#8a9d8d",
+          "#adb8ae",
+          "#ced4cf",
+          "#eceeec"
+        ]
+      },
+      "bronce": {
+        "role": "primary",
+        "displayName": "Lamp Brass",
+        "canonical": "#d5a464",
+        "tonalRamp": [
+          "#292014",
+          "#4e3b22",
+          "#805c2e",
+          "#b67e35",
+          "#cc9b5c",
+          "#d5b790",
+          "#e2d3c0",
+          "#f3eee8"
+        ]
+      },
+      "bronce-claro": {
+        "role": "primary",
+        "displayName": "Warm Brass Light",
+        "canonical": "#e8c48f",
+        "tonalRamp": [
+          "#2a2113",
+          "#523d1f",
+          "#866028",
+          "#bf832b",
+          "#d4a054",
+          "#daba8b",
+          "#e5d5bd",
+          "#f3eee7"
+        ]
+      },
+      "brasa": {
+        "role": "secondary",
+        "displayName": "Ember",
+        "canonical": "#e58a3c",
+        "tonalRamp": [
+          "#2c1e11",
+          "#56361a",
+          "#8d5220",
+          "#cb6f20",
+          "#df8e49",
+          "#e0af85",
+          "#e8cfba",
+          "#f4ede6"
+        ]
+      },
+      "noche-900": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#0b111c",
+        "tonalRamp": [
+          "#171c26",
+          "#273349",
+          "#384e76",
+          "#4467a6",
+          "#6987be",
+          "#98abcd",
+          "#c4cdde",
+          "#e9ecf1"
+        ]
+      },
+      "noche-800": {
+        "role": "neutral",
+        "displayName": "Blue Hour",
+        "canonical": "#111a29",
+        "tonalRamp": [
+          "#171d26",
+          "#283448",
+          "#394f74",
+          "#476aa4",
+          "#6b8abc",
+          "#9aaccb",
+          "#c5cedd",
+          "#e9ecf1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only; the closing headline pushes it to clamp(3rem,7vw,6rem) at 0.98."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section openers on the open ground."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Headings inside paper panels and paired intro columns."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Room names beside photographs."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "List item titles inside paper panels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, capped at 62ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Fields, buttons, stat rows, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase field labels, nav links, facts and key/value terms; never a section tag above a heading."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "0 24px 60px -24px rgb(0 0 0 / 0.7)",
+        "purpose": "Glass booking card over the hero video, with 12px backdrop blur."
+      },
+      {
+        "name": "nav-settle",
+        "value": "0 8px 24px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Nav bar after 40px of scroll, with 85% ground fill and backdrop blur."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrow-disc nudge (300ms) and nav solidify (500ms)."
+      },
+      {
+        "name": "state-color",
+        "value": "200ms ease-out",
+        "purpose": "Color and border changes on buttons, links and fields."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Active state on filled pill buttons."
+      },
+      {
+        "name": "river-spring",
+        "value": "spring(stiffness 90, damping 30, mass 0.4)",
+        "purpose": "Scroll-linked drawing of the river line; drawn complete under reduced motion."
+      },
+      {
+        "name": "ambient-video",
+        "value": "muted loop, plays only in view (15% threshold)",
+        "purpose": "Drone footage; poster frame only under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Brass Button",
+      "kind": "button",
+      "refersTo": "button-brass",
+      "description": "Primary action on dark grounds: the hero booking submit.",
+      "html": "<button class=\"ds-btn-brass\">Ver disponibilidad <span class=\"ds-disc\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button>",
+      "css": ".ds-btn-brass{display:inline-flex;align-items:center;gap:12px;border-radius:9999px;padding:8px 8px 8px 20px;font-family:var(--font-jost),Jost,system-ui,sans-serif;font-size:0.95rem;font-weight:500;border:none;cursor:pointer;transition:background-color 200ms ease-out,color 200ms,border-color 200ms,transform 200ms ease-out;background:var(--color-bronce,#d5a464);color:var(--color-bosque-950,#0b140f);} .ds-btn-brass .ds-disc{background:#0b140f;color:#d5a464;} .ds-disc{display:grid;place-items:center;width:36px;height:36px;border-radius:9999px;transition:transform 300ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-brass:hover{background:var(--color-bronce-claro,#e8c48f);} .ds-btn-brass:hover .ds-disc{transform:translateX(2px);} .ds-btn-brass:active{transform:scale(0.98);} .ds-btn-brass:focus-visible{outline:2px solid #d5a464;outline-offset:3px;}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on paper panels: the closing booking strip.",
+      "html": "<button class=\"ds-btn-ink\">Ver disponibilidad <span class=\"ds-disc\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></button>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;gap:12px;border-radius:9999px;padding:8px 8px 8px 20px;font-family:var(--font-jost),Jost,system-ui,sans-serif;font-size:0.95rem;font-weight:500;border:none;cursor:pointer;transition:background-color 200ms ease-out,color 200ms,border-color 200ms,transform 200ms ease-out;background:var(--color-tinta,#17231b);color:var(--color-crema,#f3ecdf);} .ds-btn-ink .ds-disc{background:#d5a464;color:#17231b;} .ds-disc{display:grid;place-items:center;width:36px;height:36px;border-radius:9999px;transition:transform 300ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-ink:hover{background:var(--color-bosque-700,#1f3327);} .ds-btn-ink:hover .ds-disc{transform:translateX(2px);} .ds-btn-ink:active{transform:scale(0.98);} .ds-btn-ink:focus-visible{outline:2px solid #d5a464;outline-offset:3px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary in-page action over video: 'Recorrer la casa'.",
+      "html": "<div class=\"ds-dark\"><a href=\"#\" class=\"ds-btn-outline\">Recorrer la casa <span class=\"ds-disc\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></span></a></div>",
+      "css": ".ds-dark{background:#0f1a14;padding:24px;} .ds-btn-outline{display:inline-flex;align-items:center;gap:12px;border-radius:9999px;padding:8px 8px 8px 20px;font-family:var(--font-jost),Jost,system-ui,sans-serif;font-size:0.95rem;font-weight:500;border:none;cursor:pointer;transition:background-color 200ms ease-out,color 200ms,border-color 200ms,transform 200ms ease-out;padding-left:24px;background:transparent;color:#f3ecdf;border:1px solid rgb(243 236 223/0.5);text-decoration:none;} .ds-btn-outline .ds-disc{background:#d5a464;color:#0b140f;} .ds-disc{display:grid;place-items:center;width:36px;height:36px;border-radius:9999px;transition:transform 300ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-outline:hover{border-color:#d5a464;color:#e8c48f;} .ds-btn-outline:hover .ds-disc{transform:translateY(2px);} .ds-btn-outline:focus-visible{outline:2px solid #d5a464;outline-offset:3px;}"
+    },
+    {
+      "name": "Glass Field",
+      "kind": "input",
+      "refersTo": "input-glass",
+      "description": "Date and guest fields on the dark glass booking card.",
+      "html": "<div class=\"ds-dark2\"><label class=\"ds-label\" for=\"ds-g\">Llegada</label><input id=\"ds-g\" class=\"ds-input-glass\" type=\"date\"></div>",
+      "css": ".ds-dark2{background:#0f1a14;padding:20px;display:flex;flex-direction:column;gap:6px;max-width:260px;} .ds-label{font-family:Jost,system-ui,sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:rgb(243 236 223/0.7);} .ds-input-glass{height:48px;border-radius:12px;border:1px solid rgb(243 236 223/0.2);background:rgb(11 20 15/0.4);color:#f3ecdf;padding:0 14px;font-size:0.95rem;outline:none;caret-color:#d5a464;transition:border-color 200ms;color-scheme:dark;} .ds-input-glass:hover{border-color:rgb(243 236 223/0.4);} .ds-input-glass:focus{border-color:#d5a464;}"
+    },
+    {
+      "name": "Paper Field",
+      "kind": "input",
+      "refersTo": "input-paper",
+      "description": "Fields on paper panels.",
+      "html": "<div class=\"ds-paperwrap\"><label class=\"ds-plabel\" for=\"ds-p\">Huéspedes</label><select id=\"ds-p\" class=\"ds-input-paper\"><option>2 personas</option></select></div>",
+      "css": ".ds-paperwrap{background:#efe6d4;padding:20px;display:flex;flex-direction:column;gap:6px;max-width:260px;} .ds-plabel{font-family:Jost,system-ui,sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#4a5a4c;} .ds-input-paper{height:48px;border-radius:12px;border:1px solid rgb(23 35 27/0.2);background:#f3ecdf;color:#17231b;padding:0 14px;font-size:0.95rem;outline:none;transition:border-color 200ms;} .ds-input-paper:hover{border-color:rgb(23 35 27/0.4);} .ds-input-paper:focus{border-color:rgb(23 35 27/0.7);}"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "nav-reserve",
+      "description": "Fixed nav in its scrolled (solid) state: wordmark, label links, paper Reservar pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\">Refugio <span>MBH</span></a><ul><li><a href=\"#\">La casa</a></li><li><a href=\"#\">El lugar</a></li><li><a href=\"#\">Cómo llegar</a></li></ul><a class=\"ds-reserve\" href=\"#\">Reservar</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 32px;background:rgb(15 26 20/0.85);backdrop-filter:blur(12px);box-shadow:0 8px 24px -12px rgb(0 0 0/0.6);} .ds-wordmark{font-family:Gloock,Georgia,serif;font-size:1.7rem;line-height:1;color:#f3ecdf;text-decoration:none;letter-spacing:-0.012em;} .ds-wordmark span{color:#d5a464;} .ds-nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;} .ds-nav ul a,.ds-reserve{font-family:Jost,system-ui,sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;} .ds-nav ul a{color:rgb(243 236 223/0.85);transition:color 200ms;} .ds-nav ul a:hover{color:#e8c48f;} .ds-reserve{background:#efe6d4;color:#17231b;border-radius:9999px;padding:10px 20px;transition:background-color 200ms;} .ds-reserve:hover{background:#e8c48f;} .ds-nav a:focus-visible{outline:2px solid #d5a464;outline-offset:3px;border-radius:6px;}"
+    },
+    {
+      "name": "Paper Panel",
+      "kind": "card",
+      "refersTo": "panel-paper",
+      "description": "Cream panel on the dark ground for dense facts, with icon tiles and hairline rows.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-panel\"><h3>Una hectárea, solo para ustedes.</h3><ul><li><span class=\"ds-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></svg></span><div><h4>Fogoneros</h4><p>Para terminar el día alrededor del fuego.</p></div></li></ul></div></div>",
+      "css": ".ds-ground{background:#0f1a14;padding:24px;} .ds-panel{background:#efe6d4;color:#17231b;border-radius:22px;padding:48px;} .ds-panel h3{font-family:Gloock,Georgia,serif;font-weight:400;font-size:2.4rem;line-height:1.06;letter-spacing:-0.012em;margin:0;} .ds-panel ul{list-style:none;margin:36px 0 0;padding:0;} .ds-panel li{display:flex;gap:20px;padding:20px 0;border-top:1px solid rgb(23 35 27/0.15);} .ds-tile{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#e4d8c0;color:#17231b;} .ds-panel h4{font-family:Gloock,Georgia,serif;font-weight:400;font-size:1.4rem;line-height:1.25;margin:0;} .ds-panel p{margin:4px 0 0;font-family:Jost,system-ui,sans-serif;font-size:1rem;line-height:1.625;color:#4a5a4c;}"
+    },
+    {
+      "name": "Glass Booking Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "The one glass surface: the booking card floating over the hero video.",
+      "html": "<div class=\"ds-video\"><aside class=\"ds-glass\"><h3>Elegí tus fechas</h3><p><span class=\"ds-n\">5,0</span> · 5 reseñas · Favorito entre huéspedes</p></aside></div>",
+      "css": ".ds-video{background:linear-gradient(135deg,#2c4535,#0f1a14);padding:32px;} .ds-glass{max-width:380px;border-radius:22px;border:1px solid rgb(243 236 223/0.15);background:rgb(15 26 20/0.75);backdrop-filter:blur(12px);box-shadow:0 24px 60px -24px rgb(0 0 0/0.7);padding:20px;color:#f3ecdf;} .ds-glass h3{font-family:Gloock,Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.25;margin:0;} .ds-glass p{margin:4px 0 0;font-family:Jost,system-ui,sans-serif;font-size:0.9rem;color:rgb(243 236 223/0.8);} .ds-n{font-variant-numeric:tabular-nums;font-weight:500;color:#f3ecdf;}"
+    },
+    {
+      "name": "River Line",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature hand-drawn brass line: faint full route plus the walked portion drawn on scroll.",
+      "html": "<div class=\"ds-river\"><svg viewBox=\"0 0 120 240\" width=\"120\" height=\"240\" fill=\"none\"><path class=\"ds-route\" d=\"M60 0 C58 40, 63 80, 60 110 C57 140, 96 150, 92 180 C89 205, 40 215, 30 238\" stroke-linecap=\"round\"/><path class=\"ds-walk\" d=\"M60 0 C58 40, 63 80, 60 110 C57 140, 96 150, 92 180 C89 205, 40 215, 30 238\" stroke-linecap=\"round\" pathLength=\"1\"/></svg></div>",
+      "css": ".ds-river{background:#0f1a14;padding:16px;display:inline-block;} .ds-route{stroke:#d5a464;stroke-opacity:0.38;stroke-width:1.5;} .ds-walk{stroke:#e8c48f;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0.45;transition:stroke-dashoffset 1.2s cubic-bezier(0.16,1,0.3,1);} .ds-river:hover .ds-walk{stroke-dashoffset:0;} @media (prefers-reduced-motion: reduce){.ds-walk{stroke-dashoffset:0;transition:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lamplight Among the Eucalyptus",
+    "overview": "**Creative North Star: \"Lamplight Among the Eucalyptus\"**\n\nThe system is a forest at the edge of evening. The ground is a deep eucalyptus green, almost black, and everything else is light falling on it: cream paper panels that read like a guestbook laid on a table, brass for the warm light of a lamp and for every action, and, once the page reaches night, an ember orange. Real photographs and drone footage carry the page; the system's job is to frame them and get out of the way.\n\nThe ground is not fixed. It moves with the day: eucalyptus green for daylight, cooling through a gradient into blue-hour ink, where ember takes over from brass as the warm note. A single hand-drawn brass line, the walk to the river, threads the daylight sections and ends at the river. Density is low and pacing is generous: large serif headlines, long vertical gaps, photographs offset against text on a 12-column grid rather than stacked in even card rows.\n\nType is a warm, high-contrast serif (Gloock) against a clean geometric sans (Jost). The serif speaks; the sans informs and labels. There is one serif weight and no italic.",
+    "keyCharacteristics": [
+      "Dark eucalyptus ground (bosque) with cream text, never a light page.",
+      "Cream paper panels with ink-green text for dense facts and the closing booking form.",
+      "Brass (bronce) for actions, icons, the river line and the selection color; ember (brasa) only after dark.",
+      "Generously rounded photo frames (20px) and panels (22px); pill-shaped actions with a round arrow disc.",
+      "Thin cream hairlines (crema at 15–20%) as the only dividers.",
+      "Motion is slow and settled: expo ease-out, scroll-drawn line, ambient muted video."
+    ],
+    "rules": [
+      {
+        "name": "The Light Falls on the Ground Rule",
+        "body": "The page is always dark. Light colors arrive as objects on it (paper panels, brass, photographs), never as the background of a whole section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Means Act Rule",
+        "body": "Brass is reserved for actions, icons, the river line and focus. It is never used for body copy or a decorative fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ember After Dark Rule",
+        "body": "Ember (brasa) appears only on the blue-hour and night grounds, and only on a few words or one label. In daylight sections the warm note is brass.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Rule",
+        "body": "Every heading, figure and wordmark is Gloock at weight 400, tracked -0.012em and balanced. No bold serif, no italic, no second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Ratings, distances and travel times use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scrim, Not the Box Rule",
+        "body": "Text over photography or video is made legible by gradient scrims fading to the ground color (bosque-900 or noche-900), never by putting the text in a box. The one glass surface is the booking card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page ground dark (bosque-900 by day, noche-900 by night) and bring light in as paper panels, brass and photographs.",
+      "**Do** cool the ground from bosque-900 to noche-900 through a gradient when the story moves into evening, and switch the warm accent from brass to ember there.",
+      "**Do** frame every photograph at 20px radius and every panel at 22px; make every action a pill with the 36px arrow disc.",
+      "**Do** set headings in Gloock 400 at -0.012em and body in Jost at 1.7 line-height, capped near 62ch.",
+      "**Do** make text over video legible with gradient scrims to the ground color.",
+      "**Do** use 1px cream hairlines at 15–20% for every divider on dark, tinta at 15% on paper.",
+      "**Do** respect reduced motion: poster frames instead of video, the river line drawn complete, no smooth scroll."
+    ],
+    "donts": [
+      "**Don't** put a light background behind a whole section; paper is a panel on the ground, not the ground.",
+      "**Don't** use ember (brasa) in daylight sections, or brass for running text.",
+      "**Don't** add hard or offset shadows; the two soft shadows above are the whole vocabulary.",
+      "**Don't** use bold or italic Gloock, or a second display face.",
+      "**Don't** place uppercase Labels above headings as section tags; Labels name fields, links and facts.",
+      "**Don't** add borders or shadows to photo frames."
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-gloock);
+  --font-body: var(--font-jost);
+
+  /* Eucalyptus day */
+  --color-bosque-950: #0b140f;
+  --color-bosque-900: #0f1a14;
+  --color-bosque-800: #15241b;
+  --color-bosque-700: #1f3327;
+  --color-bosque-600: #2c4535;
+
+  /* Paper and ink */
+  --color-papel: #efe6d4;
+  --color-papel-2: #e4d8c0;
+  --color-crema: #f3ecdf;
+  --color-tinta: #17231b;
+  --color-tinta-2: #4a5a4c;
+
+  /* Light */
+  --color-bronce: #d5a464;
+  --color-bronce-claro: #e8c48f;
+  --color-brasa: #e58a3c;
+
+  /* Blue hour */
+  --color-noche-900: #0b111c;
+  --color-noche-800: #111a29;
+  --color-noche-700: #1b2638;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-bosque-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-bronce);
+  color: var(--color-bosque-950);
+}
+
+/* Scrollbar in the forest palette */
+html {
+  scrollbar-color: var(--color-bosque-600) var(--color-bosque-950);
+  scrollbar-width: thin;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronce);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+input,
+select {
+  caret-color: var(--color-bronce);
+}
+
+/* Native date picker icon tinted to match */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(78%) sepia(30%) saturate(520%) hue-rotate(345deg);
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.on-paper input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.7;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.prose-measure {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
