@@ -67,9 +67,22 @@ export default function Home() {
       <main>
         {/* ===== Hero: the drone arrives ===== */}
         <section id="inicio" className="relative overflow-hidden">
-          <div className="absolute inset-0 h-[88svh] lg:h-full">
+          {/* Phones: a sharp vertical photo; the landscape drone video only loads on wide screens */}
+          <div className="absolute inset-x-0 top-0 h-[64svh] min-h-[480px] lg:hidden">
+            <Image
+              src="/img/hero-noche-vertical.webp"
+              alt="La casita entre eucaliptos a la hora azul, con guirnaldas de luces encendidas"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[50%_70%]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_20_15/0.7)_0%,rgb(11_20_15/0.35)_45%,transparent_62%,var(--color-bosque-900)_100%)]" />
+          </div>
+          <div className="absolute inset-0 hidden lg:block">
             <AmbientVideo
               src="/video/llegada.mp4"
+              media="(min-width: 1024px)"
               poster="/img/llegada-poster.webp"
               label="Vuelo de dron entre los eucaliptos hasta la casita de madera"
               className="size-full object-cover"
@@ -79,16 +92,19 @@ export default function Home() {
           </div>
 
           <div
-            className={`${shell} relative grid min-h-[100svh] content-end gap-6 pb-10 pt-24 sm:gap-8 sm:pt-32 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-14 lg:pb-14`}
+            className={`${shell} relative grid content-end gap-5 pb-10 pt-20 sm:gap-7 lg:min-h-[100svh] lg:pt-32 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-14 lg:pb-14`}
           >
             <div className="contents lg:flex lg:flex-col lg:gap-7">
-              <h1 className="display order-1 max-w-[13ch] text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[1.02] text-crema">
-                Una casita de madera a 200&nbsp;metros del Paraná
-              </h1>
-              <p className="order-2 max-w-[46ch] text-[1.05rem] leading-relaxed text-crema/90 sm:text-[1.2rem]">
-                Una hectárea privada entre eucaliptos, con pileta, quincho y fogón. A dos horas de
-                Buenos Aires, en El Paraíso, Ramallo.
-              </p>
+              {/* on phones this block reserves the photo's height so the house shows below the text */}
+              <div className="order-1 flex min-h-[47svh] flex-col gap-5 sm:min-h-[52svh] lg:min-h-0 lg:gap-7">
+                <h1 className="display max-w-[13ch] text-[clamp(2.45rem,6.4vw,5.6rem)] leading-[1.02] text-crema">
+                  Una casita de madera a 200&nbsp;metros del Paraná
+                </h1>
+                <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-crema/90 sm:text-[1.2rem]">
+                  Una hectárea privada entre eucaliptos, con pileta, quincho y fogón. A dos horas de
+                  Buenos Aires, en El Paraíso, Ramallo.
+                </p>
+              </div>
               <div className="order-4">
                 <a
                   href="#casa"
@@ -114,7 +130,7 @@ export default function Home() {
               className="order-3 rounded-[22px] border border-crema/15 bg-bosque-900/75 p-4 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md sm:p-5"
             >
               <div className="mb-4 flex items-center gap-4">
-                <div className="relative size-[68px] shrink-0 overflow-hidden rounded-[14px]">
+                <div className="relative hidden size-[68px] shrink-0 overflow-hidden rounded-[14px] sm:block">
                   <Image
                     src="/img/casa-noche.webp"
                     alt=""
@@ -127,12 +143,12 @@ export default function Home() {
                   <h2 id="reserva-hero" className="display text-[1.5rem] leading-tight text-crema">
                     Elegí tus fechas
                   </h2>
-                  <p className="mt-1 flex items-center gap-1.5 text-[0.9rem] text-crema/80">
-                    <Star className="size-3.5 fill-bronce text-bronce" aria-hidden />
-                    <span>
-                      <span className="tabular font-medium text-crema">5,0</span> · 5 reseñas · Favorito
-                      entre huéspedes
+                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[0.9rem] text-crema/80">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <Star className="size-3.5 fill-bronce text-bronce" aria-hidden />
+                      <span className="tabular font-medium text-crema">5,0</span> · 5 reseñas
                     </span>
+                    <span className="whitespace-nowrap">· Favorito entre huéspedes</span>
                   </p>
                 </div>
               </div>
@@ -418,8 +434,8 @@ export default function Home() {
         <section aria-labelledby="noche-titulo" className="bg-noche-900 pb-28 sm:pb-36">
           <div className={`${shell} grid gap-5 lg:grid-cols-12`}>
             <Photo
-              src="/img/casa-luces.webp"
-              alt="La casita entre eucaliptos a la hora azul, con guirnaldas de luces en la galería"
+              src="/img/casa-hora-azul.webp"
+              alt="La casita iluminada por dentro al anochecer, bajo un cielo violeta"
               className="aspect-[3/4] lg:col-span-4"
               sizes="(min-width: 1024px) 33vw, 100vw"
             />
@@ -542,11 +558,11 @@ export default function Home() {
         {/* ===== Close: book ===== */}
         <section id="reservar" aria-labelledby="reservar-titulo" className="relative overflow-hidden">
           <Image
-            src="/img/casa-noche.webp"
+            src="/img/deck-luces.webp"
             alt=""
             fill
             sizes="100vw"
-            className="object-cover object-[50%_40%]"
+            className="object-cover object-[50%_58%]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-noche-900)_0%,rgb(11_17_28/0.55)_35%,rgb(11_17_28/0.85)_100%)]" />
           <div className={`${shell} relative flex min-h-[86svh] flex-col justify-end gap-10 pb-16 pt-40`}>

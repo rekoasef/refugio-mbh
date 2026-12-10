@@ -48,7 +48,7 @@ export function BookingForm({ tone = "glass", layout = "stack" }: Props) {
 
   const paper = tone === "paper";
   const field =
-    "h-12 w-full rounded-xl border px-3.5 text-[0.95rem] outline-none transition-colors duration-200 " +
+    "h-12 w-full min-w-0 rounded-xl border px-3.5 text-[0.95rem] outline-none transition-colors duration-200 " +
     (paper
       ? "border-tinta/20 bg-crema text-tinta hover:border-tinta/40 focus:border-tinta/70"
       : "border-crema/20 bg-bosque-950/40 text-crema hover:border-crema/40 focus:border-bronce");
@@ -68,7 +68,7 @@ export function BookingForm({ tone = "glass", layout = "stack" }: Props) {
             : "grid grid-cols-2 gap-3"
         }
       >
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor={`${uid}-in`} className={lab}>
             Llegada
           </label>
@@ -84,7 +84,7 @@ export function BookingForm({ tone = "glass", layout = "stack" }: Props) {
             className={field}
           />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor={`${uid}-out`} className={lab}>
             Salida
           </label>
@@ -100,7 +100,7 @@ export function BookingForm({ tone = "glass", layout = "stack" }: Props) {
             className={field}
           />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor={`${uid}-ad`} className={lab}>
             Huéspedes
           </label>
@@ -117,7 +117,7 @@ export function BookingForm({ tone = "glass", layout = "stack" }: Props) {
             ))}
           </select>
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor={`${uid}-pets`} className={lab}>
             Mascotas
           </label>

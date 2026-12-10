@@ -80,6 +80,21 @@ select {
   caret-color: var(--color-bronce);
 }
 
+/* iOS Safari sizes date inputs to their content and centres the value:
+   make them behave like the other fields */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 3rem;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
 /* Native date picker icon tinted to match */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(78%) sepia(30%) saturate(520%) hue-rotate(345deg);
