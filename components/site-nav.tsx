@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { whatsappHref } from "@/lib/refugio";
+import { WhatsappIcon } from "@/components/whatsapp-icon";
 
 const links = [
   { href: "#casa", label: "La casa" },
@@ -8,7 +10,8 @@ const links = [
   { href: "#llegar", label: "Cómo llegar" },
 ];
 
-export function SiteNav() {
+/** `whatsapp` adds a round WhatsApp action beside "Reservar", so it is one tap away on phones. */
+export function SiteNav({ whatsapp = false }: { whatsapp?: boolean }) {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -46,12 +49,25 @@ export function SiteNav() {
             </li>
           ))}
         </ul>
-        <a
-          href="#reservar"
-          className="label rounded-full bg-papel px-5 py-2.5 text-tinta no-underline transition-colors duration-200 hover:bg-bronce-claro"
-        >
-          Reservar
-        </a>
+        <div className="flex items-center gap-2">
+          {whatsapp ? (
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener"
+              aria-label="Escribile a Santiago por WhatsApp"
+              className="grid size-10 place-items-center rounded-full border border-crema/40 text-crema no-underline transition-colors duration-200 hover:border-bronce hover:text-bronce-claro"
+            >
+              <WhatsappIcon className="size-[18px]" />
+            </a>
+          ) : null}
+          <a
+            href="#reservar"
+            className="label rounded-full bg-papel px-5 py-2.5 text-tinta no-underline transition-colors duration-200 hover:bg-bronce-claro"
+          >
+            Reservar
+          </a>
+        </div>
       </nav>
     </header>
   );
