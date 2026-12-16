@@ -29,28 +29,6 @@
   --color-noche-700: #1b2638;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Propuesta A: folleto de turismo, two spot inks on litoral paper */
-  --font-folleto: var(--font-caprasimo);
-  --font-folleto-texto: var(--font-archivo);
-  --color-rio: #0c4a3c;
-  --color-rio-2: #13604e;
-  --color-sol: #ec5f24;
-  --color-sol-claro: #f6a57a;
-  --color-hoja: #e9ece4;
-  --color-hoja-2: #dde2d6;
-  --color-tinta-f: #14211c;
-
-  /* Propuesta B: señalización vial */
-  --font-vial: var(--font-overpass);
-  --color-asfalto: #1d1f1e;
-  --color-asfalto-2: #2a2d2b;
-  --color-asfalto-3: #3a3e3b;
-  --color-vial-verde: #0b6b45;
-  --color-vial-azul: #12509a;
-  --color-vial-amarillo: #f3c11b;
-  --color-vial-blanco: #f7f7f2;
-  --color-vial-rojo: #c8231e;
 }
 
 :root {
@@ -153,7 +131,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-variant-numeric: tabular-nums;
 }
 
-/* Propuesta C: the eucalyptus border grows by stroke */
+/* The eucalyptus border grows by stroke */
 .euc path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;

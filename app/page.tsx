@@ -24,6 +24,9 @@ import { SiteNav } from "@/components/site-nav";
 import { AmbientVideo } from "@/components/hero-video";
 import { BookingForm, LISTING_URL } from "@/components/booking-form";
 import { RiverLine } from "@/components/river-line";
+import { EucalyptusBorder } from "@/components/eucalyptus-border";
+import { WhatsappIcon } from "@/components/whatsapp-icon";
+import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/refugio";
 
 /* ---------- small building blocks ---------- */
 
@@ -63,7 +66,7 @@ const shell = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 export default function Home() {
   return (
     <>
-      <SiteNav />
+      <SiteNav whatsapp />
       <main>
         {/* ===== Hero: the drone arrives ===== */}
         <section id="inicio" className="relative overflow-hidden">
@@ -90,6 +93,11 @@ export default function Home() {
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_20_15/0.88)_0%,rgb(11_20_15/0.55)_38%,rgb(11_20_15/0.1)_70%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_20_15/0.55)_0%,transparent_22%,transparent_55%,var(--color-bosque-900)_100%)]" />
           </div>
+
+          {/* the eucalyptus grows in from the margins; a soft shade lets the right one read over the sunlit trees */}
+          <div className="absolute right-0 top-0 hidden h-[75svh] w-[34vw] bg-[radial-gradient(ellipse_75%_70%_at_100%_25%,rgb(11_20_15/0.78),rgb(11_20_15/0.35)_55%,transparent_80%)] lg:block" />
+          <EucalyptusBorder side="right" className="absolute right-0 top-14 h-[26svh] w-auto text-bronce-claro/80 lg:top-16 lg:h-[46svh] lg:text-bronce-claro/90" />
+          <EucalyptusBorder side="left" className="absolute left-0 top-16 hidden h-[30svh] w-auto text-bronce-claro/80 lg:block" />
 
           <div
             className={`${shell} relative grid content-end gap-5 pb-10 pt-20 sm:gap-7 lg:min-h-[100svh] lg:pt-32 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-14 lg:pb-14`}
@@ -152,9 +160,10 @@ export default function Home() {
                   </p>
                 </div>
               </div>
-              <BookingForm />
+              <BookingForm whatsapp />
               <p className="text-[0.8rem] leading-snug text-crema/60">
-                Te llevamos al anuncio de Airbnb con tus fechas para ver el precio y reservar.
+                Te llevamos al anuncio de Airbnb con tus fechas para ver el precio, o le escribís a
+                Santiago por WhatsApp.
               </p>
             </aside>
           </div>
@@ -169,9 +178,8 @@ export default function Home() {
                   Hecha a mano, con madera recuperada.
                 </h2>
                 <p className="prose-measure text-[1.075rem] leading-[1.7] text-crema/80">
-                  Santiago y un socio la levantaron tabla por tabla como refugio para sus fines de
-                  semana. Hoy la comparten: la casa, la galería, el quincho, la pileta y la hectárea
-                  entera quedan para ustedes solos.
+                  Tabla por tabla. Y nada se comparte: la casa, la galería, el quincho, la pileta y la
+                  hectárea entera quedan para ustedes solos.
                 </p>
               </div>
               <div className="flex flex-col gap-6 lg:pl-16">
@@ -201,7 +209,8 @@ export default function Home() {
 
         <RiverLine>
           {/* The house, room by room */}
-          <section id="casa" aria-labelledby="casa-titulo" className={`${shell} pb-24 sm:pb-36`}>
+          <section id="casa" aria-labelledby="casa-titulo" className={`${shell} relative pb-24 sm:pb-36`}>
+            <EucalyptusBorder side="right" className="absolute right-[calc(50%-50vw)] top-[-40px] hidden h-[560px] w-auto text-bronce/60 md:block" />
             <h2
               id="casa-titulo"
               data-river="f:0.82"
@@ -310,7 +319,7 @@ export default function Home() {
                     {
                       icon: Dumbbell,
                       t: "Gimnasio completo",
-                      d: "Bajo techo, al aire libre, con barras, discos y pesas rusas.",
+                      d: "Techado y abierto al parque, con barra, discos y anillas.",
                     },
                   ].map(({ icon: Icon, t, d }) => (
                     <li key={t} className="flex gap-5 py-5 first:pt-0 last:pb-0">
@@ -401,8 +410,9 @@ export default function Home() {
           aria-labelledby="dia-titulo"
           className="bg-[linear-gradient(180deg,var(--color-bosque-900)_0%,var(--color-bosque-900)_20%,var(--color-noche-800)_75%,var(--color-noche-900)_100%)] pb-28 pt-24 sm:pt-32"
         >
-          <div className={shell}>
-            <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <div className={`${shell} relative`}>
+            <EucalyptusBorder side="right" className="absolute -top-48 right-[calc(50%-50vw)] hidden h-[360px] w-auto text-bronce/60 md:block" />
+            <div className="relative grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
               <h2 id="dia-titulo" className="display text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.02] text-crema">
                 Un día en el Refugio
               </h2>
@@ -431,8 +441,10 @@ export default function Home() {
         </section>
 
         {/* ===== Night ===== */}
-        <section aria-labelledby="noche-titulo" className="bg-noche-900 pb-28 sm:pb-36">
-          <div className={`${shell} grid gap-5 lg:grid-cols-12`}>
+        <section aria-labelledby="noche-titulo" className="relative overflow-hidden bg-noche-900 pb-28 sm:pb-36">
+          {/* at night the branch takes the ember light */}
+          <EucalyptusBorder side="right" className="absolute bottom-6 right-0 hidden h-[40%] w-auto text-brasa/60 lg:block" />
+          <div className={`${shell} relative grid gap-5 lg:grid-cols-12`}>
             <Photo
               src="/img/casa-hora-azul.webp"
               alt="La casita iluminada por dentro al anochecer, bajo un cielo violeta"
@@ -485,7 +497,7 @@ export default function Home() {
               <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
                 {[
                   { icon: Car, k: "El camino", v: "Los últimos 5 km son de tierra. Con lluvia fuerte puede costar entrar: consultá antes." },
-                  { icon: PawPrint, k: "Mascotas", v: "Hasta tres. Pedimos que no se suban a las camas." },
+                  { icon: PawPrint, k: "Mascotas", v: "Hasta tres por estadía." },
                   { icon: Baby, k: "Con bebés", v: "Cuna, silla alta y bañerita, avisando al reservar." },
                   { icon: Wifi, k: "Conexión", v: "Wifi Starlink, rápido para trabajar o ver una película." },
                   { icon: Droplets, k: "Agua", v: "De pozo, potable, con ablandador." },
@@ -524,10 +536,19 @@ export default function Home() {
                   Te recibe Santiago
                 </h2>
                 <p className="prose-measure mt-5 text-[1.075rem] leading-[1.7] text-crema/80">
-                  Es Superanfitrión en Airbnb hace cuatro años. Responde todos los mensajes, casi
-                  siempre en menos de una hora, y en estadías largas coordina con vos el
+                  Es Superanfitrión y recibe huéspedes hace cuatro años. Responde todos los mensajes,
+                  casi siempre en menos de una hora, y en estadías largas coordina con vos el
                   mantenimiento de la pileta y el parque.
                 </p>
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-crema/40 py-2.5 pl-4 pr-5 text-[0.95rem] font-medium text-crema no-underline transition-colors duration-200 hover:border-bronce hover:text-bronce-claro"
+                >
+                  <WhatsappIcon className="size-[18px] text-bronce" />
+                  {WHATSAPP_DISPLAY}
+                </a>
               </div>
             </div>
 
@@ -565,12 +586,13 @@ export default function Home() {
             className="object-cover object-[50%_58%]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-noche-900)_0%,rgb(11_17_28/0.55)_35%,rgb(11_17_28/0.85)_100%)]" />
+          <EucalyptusBorder side="left" className="absolute left-0 top-10 hidden h-[60%] w-auto text-brasa/60 md:block" />
           <div className={`${shell} relative flex min-h-[86svh] flex-col justify-end gap-10 pb-16 pt-40`}>
             <h2 id="reservar-titulo" className="display max-w-[12ch] text-[clamp(3rem,7vw,6rem)] leading-[0.98] text-crema">
               Prendé el <span className="text-brasa">fogón.</span>
             </h2>
             <div className="rounded-[22px] bg-papel p-5 text-tinta sm:p-7">
-              <BookingForm tone="paper" layout="row" />
+              <BookingForm tone="paper" layout="row" whatsapp />
               <p className="text-[0.85rem] text-tinta-2">
                 El precio y la reserva se confirman en{" "}
                 <a href={LISTING_URL} target="_blank" rel="noopener" className="font-medium text-tinta underline">
