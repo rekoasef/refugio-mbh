@@ -2,16 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app/propuestas/page.tsx"
-        ],
-        "createdAt": "2026-12-15T16:50:12.622Z",
-        "reason": "agent decision: /propuestas is a neutral index between the three directions, deliberately in the system font so it favours none of them"
-      }
-    ]
+    "ignoreValues": []
   }
 }

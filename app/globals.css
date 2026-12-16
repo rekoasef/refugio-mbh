@@ -29,6 +29,21 @@
   --color-noche-700: #1b2638;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Opción 1: claro entre los eucaliptos (white linen, olive moss, sage) */
+  --color-lino: #f5f5f0;
+  --color-lino-2: #eaeae2;
+  --color-musgo: #4b5a36;
+  --color-musgo-claro: #5d6d45;
+  --color-musgo-900: #2e3823;
+  --color-salvia: #c9d1b5;
+  --color-oro: #b08d57;
+
+  /* Opción 2: cuaderno de campo (mist cream and fir green spreads) */
+  --color-niebla: #e9e4da;
+  --color-niebla-2: #dcd5c7;
+  --color-abeto: #45513f;
+  --color-abeto-900: #1e261d;
 }
 
 :root {
@@ -150,4 +165,152 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 .euc[data-grown="false"] .euc-leaf {
   fill-opacity: 0;
+}
+
+/* Opción 1 and 2 are light worlds: the browser surfaces follow them */
+html:has(.op1) {
+  background: var(--color-lino);
+  color-scheme: light;
+  scrollbar-color: var(--color-musgo) var(--color-lino-2);
+}
+html:has(.op2) {
+  background: var(--color-niebla);
+  color-scheme: light;
+  scrollbar-color: var(--color-abeto) var(--color-niebla-2);
+}
+.op1 ::selection {
+  background: var(--color-musgo);
+  color: var(--color-lino);
+}
+.op2 ::selection {
+  background: var(--color-abeto);
+  color: var(--color-niebla);
+}
+.op1 :focus-visible {
+  outline-color: var(--color-musgo);
+}
+.op2 :focus-visible {
+  outline-color: var(--color-oro);
+}
+.op1 input[type="date"]::-webkit-calendar-picker-indicator,
+.op2 input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.6;
+}
+.op1 input,
+.op1 select {
+  caret-color: var(--color-musgo);
+}
+
+/* Opción 2 display: tall art-nouveau capitals */
+.nouveau {
+  font-family: var(--font-bigelow), var(--font-gloock), serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.86;
+}
+
+/* The label ring turns slowly (Opción 1) */
+@keyframes ring-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ring-turn {
+  animation: ring-turn 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-turn {
+    animation: none;
+  }
+}
+
+/* Option entrances (components/opciones/reveal.tsx) */
+[data-rv] {
+  transition:
+    opacity 1.1s var(--ease-out-expo) var(--rv-delay, 0s),
+    transform 1.1s var(--ease-out-expo) var(--rv-delay, 0s),
+    filter 1.1s var(--ease-out-expo) var(--rv-delay, 0s),
+    clip-path 1.5s var(--ease-out-expo) var(--rv-delay, 0s);
+}
+[data-rv="rise"][data-rv-state="pending"] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+}
+[data-rv="frame"] {
+  clip-path: inset(0% 0% 0% 0% round var(--rv-radius, 28px));
+}
+[data-rv="frame"] img,
+[data-rv="frame"] video {
+  transition: transform 1.8s var(--ease-out-expo) var(--rv-delay, 0s);
+}
+[data-rv="frame"][data-rv-state="pending"] {
+  clip-path: inset(9% 7% 9% 7% round var(--rv-radius, 28px));
+}
+[data-rv="frame"][data-rv-state="pending"] img,
+[data-rv="frame"][data-rv-state="pending"] video {
+  transform: scale(1.14);
+}
+
+/* Hero lines rise out of their masks at load: CSS only, so no flash before hydration */
+@keyframes line-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-up 1.25s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+.soft-in {
+  animation: soft-in 1.1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+.slow-zoom {
+  animation: slow-zoom 9s var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span,
+  .soft-in,
+  .slow-zoom {
+    animation: none;
+  }
+}
+
+/* Opción 2: underlined date fields on dark grounds */
+.op2 .line-date {
+  color-scheme: dark;
+}
+.op2 .line-date::-webkit-calendar-picker-indicator {
+  filter: invert(90%) sepia(12%) saturate(300%) hue-rotate(10deg);
+  opacity: 0.8;
+}
+.op2 select {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 9px) 52%,
+    calc(100% - 4px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }

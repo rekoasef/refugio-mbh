@@ -27,6 +27,7 @@ import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/refugio";
+import { OptionSwitcher } from "@/components/option-switcher";
 
 /* ---------- small building blocks ---------- */
 
@@ -627,6 +628,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <OptionSwitcher current="O" />
     </>
   );
 }
