@@ -25,8 +25,10 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // data-scroll-behavior: Next turns the CSS smooth scroll off while it changes
+  // route; without it, the page being opened glides down to its own footer.
   return (
-    <html lang="es-AR" className={`${gloock.variable} ${jost.variable}`}>
+    <html lang="es-AR" data-scroll-behavior="smooth" className={`${gloock.variable} ${jost.variable}`}>
       <body className="min-h-screen bg-bosque-900 font-body text-crema antialiased">
         {children}
       </body>
