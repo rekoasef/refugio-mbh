@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <>
       <SiteNav whatsapp />
-      <main>
+      <main className="overflow-x-clip">
         {/* ===== Hero: the drone arrives ===== */}
         <section id="inicio" className="relative overflow-hidden">
           {/* Phones: a sharp vertical photo; the landscape drone video only loads on wide screens */}
