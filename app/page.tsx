@@ -27,7 +27,6 @@ import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/refugio";
-import { OptionSwitcher } from "@/components/option-switcher";
 
 /* ---------- small building blocks ---------- */
 
@@ -624,11 +623,9 @@ export default function Home() {
               Ver el anuncio en Airbnb <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
             </a>
             <p>Fotos del anuncio de Airbnb · Videos con dron de Renzo</p>
-            <p>Propuesta de sitio, diciembre de 2026</p>
           </div>
         </div>
       </footer>
-      <OptionSwitcher current="O" />
     </>
   );
 }
