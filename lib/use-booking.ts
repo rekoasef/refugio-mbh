@@ -41,7 +41,7 @@ export function useBooking() {
 
   function validate() {
     if ((checkIn && !checkOut) || (!checkIn && checkOut)) {
-      setError("Elegí la llegada y la salida, o dejá las dos vacías.");
+      setError("Elijan la llegada y la salida, o dejen las dos vacías.");
       return false;
     }
     if (checkIn && checkOut && checkOut <= checkIn) {

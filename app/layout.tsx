@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Jost } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/refugio";
 
 const gloock = Gloock({
   variable: "--font-gloock",
@@ -14,10 +15,18 @@ const jost = Jost({
   weight: ["400", "500", "600"],
 });
 
+const title = "Refugio MBH · Casita de madera a unos 200 m del Paraná";
+const description =
+  "Una hectárea privada entre eucaliptos, con pileta, quincho, fogón y gimnasio. En Estrella Federal, barrio cerrado con guardia en El Paraíso, Ramallo.";
+
+// The share image is app/opengraph-image.jpg (Next adds its tags)
 export const metadata: Metadata = {
-  title: "Refugio MBH · Casita de madera a 200 m del Paraná",
-  description:
-    "Una casita de madera recuperada en una hectárea privada entre eucaliptos, con pileta, quincho, fogón y gimnasio. En El Paraíso, Ramallo, a 200 metros del río Paraná.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Refugio MBH", locale: "es_AR", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {

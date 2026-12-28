@@ -30,11 +30,13 @@ Visitors plan on the phone, often from a link shared in a chat, comparing with o
 ## Capabilities and Constraints
 
 - Facts from the Airbnb listing (fetched 2026-12-10): entire cabin, ~60 m² + large gallery, 1 private hectare; 4 guests, 2 bedrooms (queen; small room with 2 singles, no closet, best for kids), 3 beds, 1.5 baths.
-- Pool among eucalyptus with a shallow sandy area; quincho with bathroom and sound; fire pits; full gym; split AC; salamander wood stove with two loads of firewood included; Starlink wifi (276 Mbps); well water, potable, with softener; washing machine; free parking.
+- Pool among eucalyptus with a shallow wet deck ("playita húmeda"); quincho with bathroom and sound; fire pits; full gym; split AC; salamander wood stove; Starlink wifi (276 Mbps); well water, potable, with softener; washing machine; free parking.
 - Pets welcome, up to 3. Crib, high chair and baby bath on request.
 - Kitchen equipped for 4; coffee, tea, sugar, salt, oil provided; guests bring their food.
-- Paraná river ~200 m on foot, free access. Village posada/restaurant ~150 m (seasonal).
-- Access: ~2 h from CABA, ~1 h from Rosario; last 5 km dirt road, hard in heavy rain. Location: El Paraíso, Partido de Ramallo, Buenos Aires.
+- Paraná river ~200 m on foot, free access. Posada/restaurant of the gated community ~200 m (seasonal).
+- Inside Estrella Federal, a gated community with guards (client, 2026-12-28).
+- Firewood: two wheelbarrows included all year, for the grill and the fire pit.
+- Access: 2 h to 2 h 30 from CABA, ~1 h from Rosario; last 5 km dirt road, hard in heavy rain. Location: El Paraíso, Partido de Ramallo, Buenos Aires.
 - Rural honesty: mosquitoes in summer, no pool towels, biodigesters (no paper in toilets).
 - Undecided: price (not shown; lives on Airbnb), check-in/out times, contact channel other than Airbnb messaging.
 
@@ -42,16 +44,15 @@ Visitors plan on the phone, often from a link shared in a chat, comparing with o
 
 - Name: Refugio MBH. Signs on the property read "MBH" and "REFUGIO".
 - Visual references provided by the user (binding look): dark forest-green ground, warm serif display, cream panels, warm amber light, and a hand-drawn meandering line connecting sections (references 1–4 in the 2026-12-10 request).
-- Voice: Rioplatense Spanish (vos), warm and plain.
+- Voice: Rioplatense Spanish, always "ustedes" (never vos), and "nosotros" for the hosts; warm and plain.
 
 ## Evidence on Hand
 
 - 59 listing photos (Airbnb), originals in `raw/`, optimized in `public/img/`.
 - 4 drone videos by Renzo (2026-12-10), optimized in `public/video/`.
-- Category ratings on the listing, all 5.0: cleanliness, accuracy, check-in, communication, location, value.
 - Listing description: long stays include pool and garden maintenance, scheduled with the guest.
-- Rating: 5.0 from 5 reviews, "Favorito entre huéspedes", top 10% of listings. Host: Santiago, Superhost, 4 years hosting, 100% response rate, replies within an hour.
-- No individual review texts available: do not invent testimonials. No price: do not invent one.
+- Rating: 5.0 from 7 reviews (2026-12-28; value 4.9, the rest 5.0), "Favorito entre huéspedes", top 10% of listings. Host: Santiago, Superhost, 4 years hosting, 100% response rate, replies within an hour.
+- Review excerpts in `lib/refugio.ts` are real, from the listing: do not invent others. No price: do not invent one.
 
 ## Product Principles
 

@@ -19,6 +19,7 @@ import {
   Wifi,
   Music,
   type LucideIcon,
+  ShieldCheck,
 } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { AmbientVideo } from "@/components/hero-video";
@@ -27,7 +28,7 @@ import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { RadevMark } from "@/components/radev-mark";
-import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/refugio";
+import { WHATSAPP_DISPLAY, airbnb, whatsappHref } from "@/lib/refugio";
 
 /* ---------- small building blocks ---------- */
 
@@ -107,11 +108,11 @@ export default function Home() {
               {/* on phones this block reserves the photo's height so the house shows below the text */}
               <div className="order-1 flex min-h-[47svh] flex-col gap-5 sm:min-h-[52svh] lg:min-h-0 lg:gap-7">
                 <h1 className="display max-w-[13ch] text-[clamp(2.45rem,6.4vw,5.6rem)] leading-[1.02] text-crema">
-                  Una casita de madera a 200&nbsp;metros del Paraná
+                  Una casita de madera a unos 200&nbsp;metros del Paraná
                 </h1>
                 <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-crema/90 sm:text-[1.2rem]">
-                  Una hectárea privada entre eucaliptos, con pileta, quincho y fogón. A dos horas de
-                  Buenos Aires, en El Paraíso, Ramallo.
+                  Una hectárea privada entre eucaliptos, con pileta, quincho y fogón. En Estrella
+                  Federal, un barrio cerrado con guardia en El Paraíso, Ramallo.
                 </p>
               </div>
               <div className="order-4">
@@ -150,12 +151,12 @@ export default function Home() {
                 </div>
                 <div className="min-w-0">
                   <h2 id="reserva-hero" className="display text-[1.5rem] leading-tight text-crema">
-                    Elegí tus fechas
+                    Elijan sus fechas
                   </h2>
                   <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[0.9rem] text-crema/80">
                     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                       <Star className="size-3.5 fill-bronce text-bronce" aria-hidden />
-                      <span className="tabular font-medium text-crema">5,0</span> · 5 reseñas
+                      <span className="tabular font-medium text-crema">{airbnb.rating}</span> · {airbnb.reviews} reseñas
                     </span>
                     <span className="whitespace-nowrap">· Favorito entre huéspedes</span>
                   </p>
@@ -163,8 +164,8 @@ export default function Home() {
               </div>
               <BookingForm whatsapp />
               <p className="text-[0.8rem] leading-snug text-crema/60">
-                Te llevamos al anuncio de Airbnb con tus fechas para ver el precio, o le escribís a
-                Santiago por WhatsApp.
+                Los llevamos al anuncio de Airbnb con sus fechas para ver el precio, o nos escriben por
+                WhatsApp.
               </p>
             </aside>
           </div>
@@ -231,8 +232,8 @@ export default function Home() {
                 <div className="md:col-span-4 md:col-start-9">
                   <h3 className="display text-[2.1rem] leading-tight text-crema">El living mira al parque</h3>
                   <p className="mt-4 text-[1.05rem] leading-[1.7] text-crema/80">
-                    Sillón grande, salamandra a leña y ventanales que se abren a la galería. Para el
-                    invierno vienen dos cargas de leña incluidas; para el verano, aire split.
+                    Sillón grande, salamandra a leña y ventanales que se abren a la galería. Y para
+                    el verano, aire split.
                   </p>
                 </div>
               </article>
@@ -241,8 +242,8 @@ export default function Home() {
                 <div className="order-2 md:order-1 md:col-span-4">
                   <h3 className="display text-[2.1rem] leading-tight text-crema">Cocina para cuatro</h3>
                   <p className="mt-4 text-[1.05rem] leading-[1.7] text-crema/80">
-                    Equipada completa, con café, té, azúcar, sal y aceite de oliva esperándote. La
-                    comida la traés vos; el asado, mejor hacerlo afuera.
+                    Equipada completa, con café, té, azúcar, sal y aceite de oliva esperándolos. La
+                    comida la traen ustedes; el asado, mejor hacerlo afuera.
                   </p>
                 </div>
                 <Photo
@@ -303,9 +304,14 @@ export default function Home() {
                 <ul className="mt-9 divide-y divide-tinta/15">
                   {[
                     {
+                      icon: ShieldCheck,
+                      t: "Barrio cerrado con guardia",
+                      d: "El Refugio está dentro de Estrella Federal, con seguridad privada.",
+                    },
+                    {
                       icon: Waves,
                       t: "Pileta entre eucaliptos",
-                      d: "Grande, con una playita de arena poco profunda para los más chicos.",
+                      d: "Grande, con una playita húmeda poco profunda para los más chicos.",
                     },
                     {
                       icon: Music,
@@ -315,7 +321,7 @@ export default function Home() {
                     {
                       icon: Flame,
                       t: "Fogoneros",
-                      d: "Para terminar el día alrededor del fuego.",
+                      d: "Dos carretillas de leña incluidas todo el año, para la parrilla y el fogón.",
                     },
                     {
                       icon: Dumbbell,
@@ -380,19 +386,19 @@ export default function Home() {
             <div className={`${shell} relative -mt-14 flex flex-col gap-10 pb-14 lg:mt-0 lg:h-full lg:flex-row lg:items-end lg:justify-between`}>
               <div className="max-w-[34rem]">
                 <h2 id="arriba-titulo" data-river="end" className="display text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.02] text-crema">
-                  El río está a 200 metros.
+                  El río está a unos 200&nbsp;metros.
                 </h2>
                 <p className="mt-5 max-w-[44ch] text-[1.1rem] leading-[1.7] text-crema/90">
-                  Se llega caminando, con acceso libre a la costa del Paraná. La posada del pueblo
-                  queda a una cuadra y media, y abre según la temporada.
+                  Se llega caminando, con acceso libre a la costa del Paraná. La posada del barrio
+                  también queda a unos 200 metros, y abre según la temporada.
                 </p>
               </div>
               <dl className="grid grid-cols-2 gap-x-10 gap-y-5 rounded-[20px] border border-crema/15 bg-bosque-950/55 p-6 backdrop-blur-sm sm:grid-cols-4 lg:grid-cols-2">
                 {[
-                  ["Río Paraná", "200 m a pie"],
-                  ["Posada", "150 m"],
+                  ["Río Paraná", "Unos 200 m a pie"],
+                  ["Posada del barrio", "Unos 200 m"],
                   ["Rosario", "1 h en auto"],
-                  ["CABA", "2 h en auto"],
+                  ["CABA", "2 h a 2 h 30 en auto"],
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt className="label text-crema/65">{k}</dt>
@@ -492,18 +498,18 @@ export default function Home() {
                 Bueno saber antes de venir
               </h2>
               <p className="prose-measure mt-5 text-[1.05rem] leading-[1.7] text-tinta-2">
-                El Refugio está en El Paraíso, partido de Ramallo: a unas 2 horas de CABA y 1 de
-                Rosario. Es campo de verdad, y conviene llegar sabiendo cómo es.
+                El Refugio está en Estrella Federal, un barrio cerrado con guardia en El Paraíso,
+                partido de Ramallo: a entre 2 h y 2 h 30 de CABA y a 1 hora de Rosario. Es campo de verdad, y conviene llegar sabiendo cómo es.
               </p>
               <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
                 {[
-                  { icon: Car, k: "El camino", v: "Los últimos 5 km son de tierra. Con lluvia fuerte puede costar entrar: consultá antes." },
+                  { icon: Car, k: "El camino", v: "Los últimos 5 km son de tierra. Con lluvia fuerte puede costar entrar: consulten antes." },
                   { icon: PawPrint, k: "Mascotas", v: "Hasta tres por estadía." },
                   { icon: Baby, k: "Con bebés", v: "Cuna, silla alta y bañerita, avisando al reservar." },
                   { icon: Wifi, k: "Conexión", v: "Wifi Starlink, rápido para trabajar o ver una película." },
                   { icon: Droplets, k: "Agua", v: "De pozo, potable, con ablandador." },
-                  { icon: Bug, k: "Mosquitos", v: "Es zona de río: traé repelente, sobre todo en verano." },
-                  { icon: Waves, k: "Toallas", v: "Hay para el baño. Para la pileta, traé las tuyas." },
+                  { icon: Bug, k: "Mosquitos", v: "Es zona de río: traigan repelente, sobre todo en verano." },
+                  { icon: Waves, k: "Toallas", v: "Hay para el baño. Para la pileta, traigan las suyas." },
                   { icon: Leaf, k: "Biodigestores", v: "No hay cloacas: el papel va al cesto, no al inodoro." },
                 ].map(({ icon: Icon, k, v }) => (
                   <div key={k} className="flex gap-4">
@@ -534,12 +540,12 @@ export default function Home() {
               </div>
               <div>
                 <h2 id="anfitrion-titulo" className="display text-[clamp(2.2rem,3.6vw,3.1rem)] leading-[1.06] text-crema">
-                  Te recibe Santiago
+                  Los recibimos
                 </h2>
                 <p className="prose-measure mt-5 text-[1.075rem] leading-[1.7] text-crema/80">
-                  Es Superanfitrión y recibe huéspedes hace cuatro años. Responde todos los mensajes,
-                  casi siempre en menos de una hora, y en estadías largas coordina con vos el
-                  mantenimiento de la pileta y el parque.
+                  Santiago es Superanfitrión y recibe huéspedes hace cuatro años. Respondemos todos los
+                  mensajes, casi siempre en menos de una hora, y en estadías largas coordinamos con
+                  ustedes el mantenimiento de la pileta y el parque.
                 </p>
                 <a
                   href={whatsappHref()}
@@ -555,9 +561,9 @@ export default function Home() {
 
             <div>
               <div className="flex items-end gap-5">
-                <p className="display tabular text-[5rem] leading-[0.85] text-crema">5,0</p>
+                <p className="display tabular text-[5rem] leading-[0.85] text-crema">{airbnb.rating}</p>
                 <p className="pb-1 text-[1rem] leading-snug text-crema/80">
-                  5 reseñas, todas de 5 estrellas.
+                  {airbnb.reviews} reseñas, todas de 5 estrellas.
                   <br />
                   Favorito entre huéspedes,
                   <br />
@@ -565,16 +571,25 @@ export default function Home() {
                 </p>
               </div>
               <dl className="mt-8 grid grid-cols-2 border-t border-crema/15 sm:grid-cols-3">
-                {["Limpieza", "Veracidad", "Llegada", "Comunicación", "Ubicación", "Calidad-precio"].map((k) => (
+                {airbnb.categories.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-3 border-b border-crema/15 py-3.5 pr-6">
                     <dt className="text-[0.95rem] text-crema/75">{k}</dt>
-                    <dd className="tabular text-[0.95rem] font-medium text-crema">5,0</dd>
+                    <dd className="tabular text-[0.95rem] font-medium text-crema">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-[0.85rem] text-crema/55">Calificaciones de Airbnb, a diciembre de 2026.</p>
+              <p className="mt-4 text-[0.85rem] text-crema/55">Calificaciones de Airbnb, a {airbnb.asOf}.</p>
             </div>
           </div>
+
+          <ul aria-label="Reseñas de huéspedes" className={`${shell} mt-16 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-crema/15`}>
+            {airbnb.quotes.map((q) => (
+              <li key={q.name} className="md:px-8">
+                <blockquote className="display text-[1.55rem] leading-[1.3] text-crema">“{q.text}”</blockquote>
+                <p className="mt-4 text-[0.95rem] text-crema/70">{q.name}, en Airbnb</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ===== Close: book ===== */}
@@ -590,7 +605,7 @@ export default function Home() {
           <EucalyptusBorder side="left" className="absolute left-0 top-10 hidden h-[60%] w-auto text-brasa/60 md:block" />
           <div className={`${shell} relative flex min-h-[86svh] flex-col justify-end gap-10 pb-16 pt-40`}>
             <h2 id="reservar-titulo" className="display max-w-[12ch] text-[clamp(3rem,7vw,6rem)] leading-[0.98] text-crema">
-              Prendé el <span className="text-brasa">fogón.</span>
+              Prendan el <span className="text-brasa">fogón.</span>
             </h2>
             <div className="rounded-[22px] bg-papel p-5 text-tinta sm:p-7">
               <BookingForm tone="paper" layout="row" whatsapp />
@@ -612,7 +627,7 @@ export default function Home() {
             <p className="display text-[1.6rem] leading-none text-crema">
               Refugio <span className="text-bronce">MBH</span>
             </p>
-            <p className="mt-3 text-[0.95rem] text-crema/70">El Paraíso, Ramallo, Provincia de Buenos Aires</p>
+            <p className="mt-3 text-[0.95rem] text-crema/70">Barrio cerrado Estrella Federal, El Paraíso, Ramallo, Provincia de Buenos Aires</p>
           </div>
           <div className="flex flex-col gap-2 text-[0.85rem] text-crema/60 sm:items-end">
             <a

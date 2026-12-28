@@ -97,14 +97,19 @@ input[type="date"]::-webkit-date-and-time-value {
 
 /* Native date picker icon tinted to match */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(78%) sepia(30%) saturate(520%) hue-rotate(345deg);
+  filter: brightness(0) invert(78%) sepia(30%) saturate(520%) hue-rotate(345deg);
   cursor: pointer;
-  opacity: 0.9;
+  opacity: 1;
 }
 
+/* Light controls on paper, so the browser draws a dark icon */
+.on-paper input,
+.on-paper select {
+  color-scheme: light;
+}
 .on-paper input[type="date"]::-webkit-calendar-picker-indicator {
   filter: none;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .display {
