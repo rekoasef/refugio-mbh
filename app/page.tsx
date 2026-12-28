@@ -26,6 +26,7 @@ import { BookingForm, LISTING_URL } from "@/components/booking-form";
 import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
+import { RadevMark } from "@/components/radev-mark";
 import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/refugio";
 
 /* ---------- small building blocks ---------- */
@@ -622,8 +623,17 @@ export default function Home() {
             >
               Ver el anuncio en Airbnb <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
             </a>
-            <p>Fotos del anuncio de Airbnb · Videos con dron de Renzo</p>
           </div>
+        </div>
+        <div className={`${shell} flex justify-center pb-8`}>
+          <a
+            href="https://www.radev.tech"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2.5 py-2 text-[0.85rem] text-crema/60 no-underline transition-colors hover:text-crema"
+          >
+            Página desarrollada por RAdev <RadevMark />
+          </a>
         </div>
       </footer>
     </>
