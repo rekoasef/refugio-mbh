@@ -207,7 +207,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
  * motion the cover is simply there.
  */
 .marca-veil {
-  opacity: 0;
+  /* the whole screen, also behind the phone browser's bars, not just the cover */
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: max(100lvh, 100%);
+  z-index: 60;
+  overflow: hidden;
+  visibility: hidden;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -248,8 +255,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   to { transform: skewX(-7deg) scaleY(1.06); }
 }
 @keyframes mbh-veil {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: visible; }
 }
 @keyframes mbh-after {
   from { opacity: 0; }

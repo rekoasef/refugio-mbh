@@ -11,6 +11,7 @@ import { MbhLogo, MbhLogoDrawn, MbhRoof } from "@/components/mbh-logo";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { RadevMark } from "@/components/radev-mark";
 import { airbnb, whatsappHref } from "@/lib/refugio";
+import "./intro.css";
 
 /*
  * The site in the approved brand (branding PDF, December 2026). The PDF sets
@@ -49,7 +50,7 @@ const introScript = `(function(r){
 try{if(sessionStorage.getItem("mbh-intro")){r.dataset.intro="off";return}sessionStorage.setItem("mbh-intro","1")}catch(e){}
 var ev=["wheel","touchstart","pointerdown","keydown"];
 function skip(){ev.forEach(function(n){removeEventListener(n,skip)});
-document.getAnimations().forEach(function(a){if(/^mbh-(pen|veil|after|smoke-in)$/.test(a.animationName))a.updatePlaybackRate(5)})}
+document.getAnimations().forEach(function(a){if(/^mbh-(pen|veil|leaves|after|smoke-in)$/.test(a.animationName))a.updatePlaybackRate(5)})}
 ev.forEach(function(n){addEventListener(n,skip,{passive:true})});
 })(document.currentScript.parentElement)`;
 
@@ -128,7 +129,10 @@ export default function Marca() {
           <div className="absolute inset-0 bg-bosque-950/60" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgb(20_24_12/0.55),transparent)]" />
 
-          <div aria-hidden className="marca-veil absolute inset-0 bg-bosque-900" />
+          <div aria-hidden className="marca-veil">
+            <div className="marca-leaves marca-leaves-a" />
+            <div className="marca-leaves marca-leaves-b" />
+          </div>
 
           <div aria-hidden className="marca-after absolute inset-0 text-crema/35">
             <span className="absolute inset-y-0 left-5 w-px bg-current sm:left-[6%]" />
@@ -142,7 +146,7 @@ export default function Marca() {
             <br />
             entre el bosque
           </p>
-          <h1 className="absolute left-1/2 top-[52%] w-[min(74vw,560px)] -translate-x-1/2 -translate-y-1/2">
+          <h1 className="absolute z-[61] left-1/2 top-[52%] w-[min(74vw,560px)] -translate-x-1/2 -translate-y-1/2">
             <MbhLogoDrawn title="Refugio MBH" className="w-full text-bronce-claro" />
           </h1>
           <div className="marca-after absolute bottom-[9%] left-9 right-5 flex items-center gap-6 sm:left-[calc(6%+2rem)] sm:right-[6%]">
