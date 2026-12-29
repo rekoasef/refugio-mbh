@@ -8,6 +8,7 @@ import { BookingForm, LISTING_URL } from "@/components/booking-form";
 import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { MbhLogo, MbhLogoDrawn, MbhRoof } from "@/components/mbh-logo";
+import { WovenPhotos } from "@/components/woven-photos";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { PhotoMotion } from "@/components/photo-motion";
 import { RadevMark } from "@/components/radev-mark";
@@ -300,26 +301,31 @@ export default function Marca() {
                 dos camas de una plaza: pensado para dormir, ideal para chicos.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:gap-6">
-              <Photo
-                src="/img/dormitorio-1.webp"
-                alt="Dormitorio principal con cama queen y ventana con cortinas de lino"
-                className="aspect-[3/4]"
-                sizes="(min-width: 1024px) 30vw, 50vw"
-              />
-              <Photo
-                src="/img/dormitorio-2.webp"
-                alt="Dormitorio chico con dos camas de una plaza"
-                className="mt-14 aspect-[3/4]"
-                sizes="(min-width: 1024px) 30vw, 50vw"
-              />
-            </div>
+            <WovenPhotos
+              className="mx-auto w-full max-w-[560px] text-madera"
+              first={
+                <Photo
+                  src="/img/dormitorio-1.webp"
+                  alt="Dormitorio principal con cama queen y ventana con cortinas de lino"
+                  className="aspect-[3/4]"
+                  sizes="(min-width: 1024px) 330px, 58vw"
+                />
+              }
+              second={
+                <Photo
+                  src="/img/dormitorio-2.webp"
+                  alt="Dormitorio chico con dos camas de una plaza"
+                  className="aspect-[3/4]"
+                  sizes="(min-width: 1024px) 330px, 58vw"
+                />
+              }
+            />
           </div>
         </section>
 
         {/* ===== The senses: leaf and bark ===== */}
         <section aria-labelledby="sentidos-titulo" className="grid bg-bosque-700 lg:grid-cols-2">
-          <div data-photo="" className="drift relative aspect-[1019/1543] max-h-[120svh] w-full overflow-clip lg:aspect-auto lg:max-h-none lg:min-h-[860px]">
+          <div className="drift relative aspect-[1019/1543] max-h-[120svh] w-full overflow-clip lg:aspect-auto lg:max-h-none lg:min-h-[860px]">
             <Image
               src="/img/marca/hoja-corteza.webp"
               alt="Hojas de eucalipto y corteza de árbol, cada una con un recorte de la otra"
