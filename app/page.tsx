@@ -28,7 +28,7 @@ import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
 import { RadevMark } from "@/components/radev-mark";
-import { WHATSAPP_DISPLAY, airbnb, whatsappHref } from "@/lib/refugio";
+import { airbnb, whatsappHref } from "@/lib/refugio";
 
 /* ---------- small building blocks ---------- */
 
@@ -554,7 +554,7 @@ export default function Home() {
                   className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-crema/40 py-2.5 pl-4 pr-5 text-[0.95rem] font-medium text-crema no-underline transition-colors duration-200 hover:border-bronce hover:text-bronce-claro"
                 >
                   <WhatsappIcon className="size-[18px] text-bronce" />
-                  {WHATSAPP_DISPLAY}
+                  Escribir por WhatsApp
                 </a>
               </div>
             </div>
