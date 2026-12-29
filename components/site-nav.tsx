@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { whatsappHref } from "@/lib/refugio";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
@@ -11,8 +11,11 @@ const links = [
   { href: "#llegar", label: "Cómo llegar" },
 ];
 
-/** `whatsapp` adds a round WhatsApp action beside "Reservar", so it is one tap away on phones. */
-export function SiteNav({ whatsapp = false }: { whatsapp?: boolean }) {
+/**
+ * `whatsapp` adds a round WhatsApp action beside "Reservar", so it is one tap away on phones.
+ * `brand` replaces the text wordmark.
+ */
+export function SiteNav({ whatsapp = false, brand }: { whatsapp?: boolean; brand?: ReactNode }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -46,7 +49,11 @@ export function SiteNav({ whatsapp = false }: { whatsapp?: boolean }) {
         className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:h-20 sm:px-8"
       >
         <a href="#inicio" className="display whitespace-nowrap text-[1.25rem] leading-none text-crema sm:text-[1.7rem]">
-          Refugio <span className="text-bronce">MBH</span>
+          {brand ?? (
+            <>
+              Refugio <span className="text-bronce">MBH</span>
+            </>
+          )}
         </a>
         <ul className="hidden items-center gap-9 md:flex">
           {links.map((l) => (

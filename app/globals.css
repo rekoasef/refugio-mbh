@@ -3,7 +3,10 @@
 @theme inline {
   --font-display: var(--font-gloock);
   --font-body: var(--font-jost);
+}
 
+/* Not inline: utilities read the variables, so .marca can swap the palette */
+@theme {
   /* Eucalyptus day */
   --color-bosque-950: #0b140f;
   --color-bosque-900: #0f1a14;
@@ -27,6 +30,11 @@
   --color-noche-900: #0b111c;
   --color-noche-800: #111a29;
   --color-noche-700: #1b2638;
+
+  /* Brand accents (branding PDF, December 2026) */
+  --color-oliva: #667047;
+  --color-salvia: #a3b18a;
+  --color-madera: #6b4d2e;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -155,4 +163,95 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 .euc[data-grown="false"] .euc-leaf {
   fill-opacity: 0;
+}
+
+/* ===== /marca: the approved brand, same tokens with the PDF palette ===== */
+.marca {
+  --font-display: var(--font-gilda);
+
+  --color-bosque-950: #14180c;
+  --color-bosque-900: #1d2312;
+  --color-bosque-800: #262f18;
+  --color-bosque-700: #2e3a1d;
+  --color-bosque-600: #667047;
+
+  --color-papel: #eadfcb;
+  --color-papel-2: #d8c1a6;
+  --color-crema: #f4ecde;
+  --color-tinta: #2e3a1d;
+  --color-tinta-2: #535c39;
+
+  --color-bronce: #d8c1a6;
+  --color-bronce-claro: #eadfcb;
+}
+
+.marca .display {
+  letter-spacing: -0.005em;
+}
+.marca .cursiva {
+  font-family: var(--font-playfair);
+  font-style: italic;
+}
+/* wide capitals, as in ADENTRO / AFUERA */
+.marca .capitales {
+  font-family: var(--font-display);
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
+  text-transform: uppercase;
+}
+
+/*
+ * Cover intro: over a plain green the logo draws itself, then the green lifts
+ * and leaves it on the drone footage. CSS only, so it never waits for a
+ * download. data-intro="off" (already seen this visit) skips it, and without
+ * motion the cover is simply there.
+ */
+.marca-veil {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marca .mbh-smoke {
+    transform-box: fill-box;
+    transform-origin: 20% 100%;
+  }
+  .marca-cover .mbh-smoke {
+    animation: mbh-smoke 6s ease-in-out 3s infinite alternate;
+  }
+  .marca:not([data-intro="off"]) .mbh-pen {
+    stroke-dasharray: 1 2;
+    animation: mbh-pen 1s cubic-bezier(0.45, 0, 0.3, 1) both;
+  }
+  .marca:not([data-intro="off"]) .marca-cover .mbh-smoke {
+    animation:
+      mbh-smoke-in 0.8s var(--ease-out-expo) 1.8s backwards,
+      mbh-smoke 6s ease-in-out 3s infinite alternate;
+  }
+  .marca:not([data-intro="off"]) .marca-veil {
+    animation: mbh-veil 1s ease-in-out 2.1s backwards;
+  }
+  .marca:not([data-intro="off"]) > header,
+  .marca:not([data-intro="off"]) .marca-after {
+    animation: mbh-after 0.8s ease-out 2.5s backwards;
+  }
+}
+@keyframes mbh-pen {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes mbh-smoke-in {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes mbh-smoke {
+  from { transform: none; }
+  to { transform: skewX(-7deg) scaleY(1.06); }
+}
+@keyframes mbh-veil {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes mbh-after {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

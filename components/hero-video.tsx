@@ -6,7 +6,7 @@ type Props = {
   src: string;
   /** load and play only when this media query matches (saves mobile data) */
   media?: string;
-  poster: string;
+  poster?: string;
   className?: string;
   label: string;
 };
