@@ -1,0 +1,39 @@
+/*
+ * Photo motion for /marca, in two quiet layers: photos open and settle once as
+ * they arrive (PhotoMotion), and drift inside their frame while scrolling.
+ * `scale` and `translate` are separate properties, so the layers never fight.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-photo="waiting"] {
+    opacity: 0;
+    clip-path: inset(12% 5%);
+  }
+  [data-photo="waiting"] > img {
+    scale: 1.14;
+  }
+  [data-photo="open"] {
+    clip-path: inset(0);
+    transition:
+      opacity 0.8s ease-out,
+      clip-path 1.3s var(--ease-out-expo);
+  }
+  [data-photo="open"] > img {
+    transition: scale 1.8s var(--ease-out-expo);
+    transition-delay: inherit;
+  }
+
+  /* Runs off the main thread. Browsers without scroll timelines show still photos.
+     The frame must clip with overflow: clip; hidden would capture the timeline. */
+  @supports (animation-timeline: view()) {
+    .drift > img {
+      top: -8% !important;
+      height: 116% !important;
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes photo-drift {
+  from { translate: 0 -6.5%; }
+  to { translate: 0 6.5%; }
+}

@@ -207,11 +207,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
  * motion the cover is simply there.
  */
 .marca-veil {
-  /* the whole screen, also behind the phone browser's bars, not just the cover */
-  position: fixed;
+  /* Part of the page, not fixed, and taller than the screen: iOS Safari cuts
+     fixed layers above its floating toolbar but lets page content run under it */
+  position: absolute;
   inset: 0 0 auto;
-  height: 100vh;
-  height: max(100lvh, 100%);
+  height: 150vh;
   z-index: 60;
   overflow: hidden;
   visibility: hidden;

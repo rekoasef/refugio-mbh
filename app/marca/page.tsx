@@ -9,9 +9,11 @@ import { RiverLine } from "@/components/river-line";
 import { EucalyptusBorder } from "@/components/eucalyptus-border";
 import { MbhLogo, MbhLogoDrawn, MbhRoof } from "@/components/mbh-logo";
 import { WhatsappIcon } from "@/components/whatsapp-icon";
+import { PhotoMotion } from "@/components/photo-motion";
 import { RadevMark } from "@/components/radev-mark";
 import { airbnb, whatsappHref } from "@/lib/refugio";
 import "./intro.css";
+import "./motion.css";
 
 /*
  * The site in the approved brand (branding PDF, December 2026). The PDF sets
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#1d2312" };
+export const viewport: Viewport = { themeColor: "#14180c" };
 
 /*
  * Runs before the first paint. The intro plays once per visit, and any attempt
@@ -65,14 +67,17 @@ function Photo({
   alt,
   className = "",
   sizes = "(min-width: 768px) 50vw, 100vw",
+  drift = true,
 }: {
   src: string;
   alt: string;
   className?: string;
   sizes?: string;
+  /** moves inside its frame on scroll; off inside sideways carousels */
+  drift?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-bosque-800 ${className}`}>
+    <div data-photo="" className={`relative overflow-clip bg-bosque-800 ${drift ? "drift" : ""} ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
     </div>
   );
@@ -97,13 +102,20 @@ export default function Marca() {
   return (
     <div className={`marca ${gilda.variable} ${playfair.variable} min-h-screen bg-bosque-900 text-crema`} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      <PhotoMotion />
+      <div aria-hidden className="marca-veil">
+        <div className="marca-leaves marca-leaves-a" />
+        <div className="marca-leaves marca-leaves-b" />
+      </div>
       <SiteNav
         whatsapp
         brand={<MbhLogo title="Refugio MBH" weight={9} className="h-10 w-auto text-bronce-claro sm:h-[52px]" />}
       />
       <main className="overflow-x-clip">
-        {/* ===== Cover: the logo in the forest, on the PDF's fine grid ===== */}
-        <section id="inicio" className="marca-cover relative h-[100svh] min-h-[600px] overflow-hidden">
+        {/* ===== Cover: the logo in the forest, on the PDF's fine grid =====
+            On phones the footage runs on past the screen, under the browser's floating
+            bar; what must be seen is laid out in the visible height (svh). */}
+        <section id="inicio" className="marca-cover relative h-[calc(100lvh+8rem)] min-h-[600px] overflow-hidden md:h-[100svh]">
           {/* the first frame shows at once; the footage loads behind the intro */}
           <picture>
             <source media="(min-width: 768px)" srcSet="/img/marca/dron.webp" />
@@ -129,27 +141,23 @@ export default function Marca() {
           <div className="absolute inset-0 bg-bosque-950/60" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgb(20_24_12/0.55),transparent)]" />
 
-          <div aria-hidden className="marca-veil">
-            <div className="marca-leaves marca-leaves-a" />
-            <div className="marca-leaves marca-leaves-b" />
-          </div>
 
           <div aria-hidden className="marca-after absolute inset-0 text-crema/35">
             <span className="absolute inset-y-0 left-5 w-px bg-current sm:left-[6%]" />
-            <span className="absolute bottom-0 right-5 top-[24%] w-px bg-current sm:right-[6%]" />
-            <span className="absolute inset-x-0 top-[24%] h-px bg-current" />
+            <span className="absolute bottom-0 right-5 top-[24svh] w-px bg-current sm:right-[6%]" />
+            <span className="absolute inset-x-0 top-[24svh] h-px bg-current" />
           </div>
 
-          <p className="marca-after label absolute bottom-[77.5%] left-9 leading-[1.75] text-crema sm:left-[calc(6%+2rem)]">
+          <p className="marca-after label absolute top-[22.5svh] -translate-y-full left-9 leading-[1.75] text-crema sm:left-[calc(6%+2rem)]">
             Cabaña de madera
             <br />a unos 200 metros del río
             <br />
             entre el bosque
           </p>
-          <h1 className="absolute z-[61] left-1/2 top-[52%] w-[min(74vw,560px)] -translate-x-1/2 -translate-y-1/2">
+          <h1 className="absolute z-[61] left-1/2 top-[52svh] w-[min(74vw,560px)] -translate-x-1/2 -translate-y-1/2">
             <MbhLogoDrawn title="Refugio MBH" className="w-full text-bronce-claro" />
           </h1>
-          <div className="marca-after absolute bottom-[9%] left-9 right-5 flex items-center gap-6 sm:left-[calc(6%+2rem)] sm:right-[6%]">
+          <div className="marca-after absolute top-[91svh] -translate-y-full left-9 right-5 flex items-center gap-6 sm:left-[calc(6%+2rem)] sm:right-[6%]">
             <a href="#refugio" className="label py-3 text-crema no-underline transition-colors duration-200 hover:text-bronce">
               Desconectar
             </a>
@@ -203,7 +211,7 @@ export default function Marca() {
             { href: "#casa", t: "Adentro", src: "/img/living.webp" },
             { href: "#lugar", t: "Afuera", src: "/img/pileta-deck.webp" },
           ].map((s) => (
-            <a key={s.href} href={s.href} className="group relative block h-[46svh] min-h-[320px] overflow-hidden text-crema no-underline focus-visible:-outline-offset-4 md:h-[78svh]">
+            <a key={s.href} href={s.href} className="drift group relative block h-[46svh] min-h-[320px] overflow-clip text-crema no-underline focus-visible:-outline-offset-4 md:h-[78svh]">
               <Image
                 src={s.src}
                 alt=""
@@ -276,7 +284,7 @@ export default function Marca() {
         </RiverLine>
 
         {/* ===== Rest: linen ===== */}
-        <section aria-labelledby="descanso-titulo" className="relative overflow-hidden bg-papel-2 text-tinta">
+        <section aria-labelledby="descanso-titulo" className="drift relative overflow-clip bg-papel-2 text-tinta">
           <Image src="/img/marca/lino.webp" alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-papel/55" />
           <div className={`${shell} relative grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20`}>
@@ -311,7 +319,7 @@ export default function Marca() {
 
         {/* ===== The senses: leaf and bark ===== */}
         <section aria-labelledby="sentidos-titulo" className="grid bg-bosque-700 lg:grid-cols-2">
-          <div className="relative aspect-[1019/1543] max-h-[120svh] w-full overflow-hidden lg:aspect-auto lg:max-h-none lg:min-h-[860px]">
+          <div data-photo="" className="drift relative aspect-[1019/1543] max-h-[120svh] w-full overflow-clip lg:aspect-auto lg:max-h-none lg:min-h-[860px]">
             <Image
               src="/img/marca/hoja-corteza.webp"
               alt="Hojas de eucalipto y corteza de árbol, cada una con un recorte de la otra"
@@ -346,7 +354,7 @@ export default function Marca() {
           <div className={shell}>
             <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
               <div>
-                <h2 id="lugar-titulo" className={`${h2} max-w-[12ch]`}>
+                <h2 id="lugar-titulo" className={`${h2} max-w-[14ch]`}>
                   Una hectárea, solo para <span className="cursiva">ustedes.</span>
                 </h2>
                 <dl className="mt-10 divide-y divide-tinta/20 border-t border-tinta/20">
@@ -389,11 +397,13 @@ export default function Marca() {
             src="/video/cenital.mp4"
             poster="/img/cenital-poster.webp"
             label="Toma cenital de dron sobre la casa, el parque y el monte de eucaliptos"
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-x-0 top-0 h-[60svh] w-full object-cover md:h-full"
           />
-          <div className="absolute inset-0 bg-bosque-950/40" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,var(--color-bosque-900)_96%)]" />
-          <div className={`${shell} relative pb-16 pt-32`}>
+          {/* phones: the house from above first, then the text on plain green */}
+          <div className="absolute inset-x-0 top-0 h-[60svh] bg-[linear-gradient(180deg,rgb(20_24_12/0.15)_30%,var(--color-bosque-900)_99%)] md:hidden" />
+          <div className="absolute inset-0 hidden bg-bosque-950/40 md:block" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,transparent_20%,var(--color-bosque-900)_96%)] md:block" />
+          <div className={`${shell} relative pb-16 pt-[50svh] md:pt-32`}>
             <h2 id="rio-titulo" className={`${h2} max-w-[14ch]`}>
               El río está a unos 200&nbsp;metros.
             </h2>
@@ -438,7 +448,7 @@ export default function Marca() {
                 { src: "/img/fogon.webp", m: "Noche", d: "Fogón, guirnaldas y cielo de campo.", alt: "Fogón encendido de troncos en el parque de noche" },
               ].map((s) => (
                 <li key={s.m} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto">
-                  <Photo src={s.src} alt={s.alt} className="aspect-[3/4]" sizes="(min-width: 1024px) 20vw, 72vw" />
+                  <Photo src={s.src} alt={s.alt} drift={false} className="aspect-[3/4]" sizes="(min-width: 1024px) 20vw, 72vw" />
                   <h3 className="display mt-5 text-[1.7rem] leading-none text-bronce">{s.m}</h3>
                   <p className="mt-2.5 text-[1rem] leading-relaxed text-crema/80">{s.d}</p>
                 </li>
@@ -544,7 +554,7 @@ export default function Marca() {
         </section>
 
         {/* ===== Close: wood ===== */}
-        <section id="reservar" aria-labelledby="reservar-titulo" className="relative overflow-hidden">
+        <section id="reservar" aria-labelledby="reservar-titulo" className="drift relative overflow-clip">
           <Image src="/img/marca/madera.webp" alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(40_24_10/0.45),rgb(40_24_10/0.7))]" />
           <div className={`${shell} relative flex min-h-[86svh] flex-col items-center justify-center gap-12 py-24`}>
