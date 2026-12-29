@@ -385,14 +385,31 @@ export default function Marca() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-[1.5fr_0.8fr_0.8fr]">
+            <div className="mt-6 grid items-center gap-y-24 md:mt-28 md:grid-cols-[1.2fr_1fr] md:gap-x-16 lg:gap-x-24">
               <Photo
                 src="/img/gimnasio.webp"
                 alt="Gimnasio bajo techo con piso verde, rack de discos y anillas"
-                className="col-span-2 aspect-[4/3] md:col-span-1 md:aspect-auto"
+                className="aspect-[4/3]"
               />
-              <Photo src="/img/perros.webp" alt="Un perro de pelo rojizo parado en el pasto y otro blanco echado al sol" className="aspect-[3/4]" sizes="(min-width: 768px) 25vw, 50vw" />
-              <Photo src="/img/hamacas.webp" alt="Dos hamacas paraguayas naranjas colgadas entre eucaliptos" className="aspect-[3/4]" sizes="(min-width: 768px) 25vw, 50vw" />
+              <WovenPhotos
+                className="mx-auto w-full max-w-[520px] text-oliva"
+                second={
+                  <Photo
+                    src="/img/perros.webp"
+                    alt="Un perro de pelo rojizo parado en el pasto y otro blanco echado al sol"
+                    className="aspect-[3/4]"
+                    sizes="(min-width: 768px) 300px, 58vw"
+                  />
+                }
+                first={
+                  <Photo
+                    src="/img/hamacas.webp"
+                    alt="Dos hamacas paraguayas naranjas colgadas entre eucaliptos"
+                    className="aspect-[3/4]"
+                    sizes="(min-width: 768px) 300px, 58vw"
+                  />
+                }
+              />
             </div>
           </div>
         </section>
