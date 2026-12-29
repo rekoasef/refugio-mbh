@@ -46,13 +46,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#14180c" };
 
 /*
- * Runs before the first paint. The intro plays once per visit, and any attempt
- * to scroll, tap or type fast-forwards it instead of making people wait.
+ * Runs before the first paint. The intro plays on every load; a reload goes back
+ * to the top so it is seen, while coming back from Airbnb or WhatsApp keeps the
+ * place and skips it. Any attempt to scroll, tap or type fast-forwards it.
  */
 const introScript = `(function(r){
-try{if(sessionStorage.getItem("mbh-intro")){r.dataset.intro="off";return}sessionStorage.setItem("mbh-intro","1")}catch(e){}
+var touched=false,nav=performance.getEntriesByType("navigation")[0],type=nav&&nav.type;
+if(type==="back_forward"){r.dataset.intro="off";return}
+if(type==="reload"){history.scrollRestoration="manual";
+if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);
+addEventListener("pagehide",function(){history.scrollRestoration="auto"})
+var top=function(){if(!touched)scrollTo({top:0,behavior:"instant"})};
+top();addEventListener("DOMContentLoaded",top);addEventListener("load",top)}
 var ev=["wheel","touchstart","pointerdown","keydown"];
-function skip(){ev.forEach(function(n){removeEventListener(n,skip)});
+function skip(){touched=true;ev.forEach(function(n){removeEventListener(n,skip)});
 document.getAnimations().forEach(function(a){if(/^mbh-(pen|veil|leaves|after|smoke-in)$/.test(a.animationName))a.updatePlaybackRate(5)})}
 ev.forEach(function(n){addEventListener(n,skip,{passive:true})});
 })(document.currentScript.parentElement)`;

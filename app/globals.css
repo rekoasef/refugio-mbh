@@ -203,7 +203,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 /*
  * Cover intro: over a plain green the logo draws itself, then the green lifts
  * and leaves it on the drone footage. CSS only, so it never waits for a
- * download. data-intro="off" (already seen this visit) skips it, and without
+ * download. data-intro="off" (coming back to the page) skips it, and without
  * motion the cover is simply there.
  */
 .marca-veil {
