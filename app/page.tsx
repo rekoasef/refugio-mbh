@@ -189,14 +189,14 @@ export default function Home() {
                   Para cuatro, y para el perro.
                 </h2>
                 <p className="prose-measure text-[1.075rem] leading-[1.7] text-crema/80">
-                  Unos 60 m² de casa más una galería grande. Dos dormitorios, tres camas y baño y
-                  medio. Las mascotas son bienvenidas, hasta tres por estadía.
+                  Unos 60 m² de casa más una galería grande. Dos dormitorios, tres camas y un
+                  baño. Las mascotas son bienvenidas, hasta tres por estadía.
                 </p>
                 <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
                   {[
                     { icon: Users, t: "4 huéspedes" },
                     { icon: BedDouble, t: "2 dormitorios" },
-                    { icon: Bath, t: "1,5 baños" },
+                    { icon: Bath, t: "1 baño" },
                     { icon: PawPrint, t: "3 mascotas" },
                   ].map(({ icon: Icon, t }) => (
                     <li key={t} className="flex items-center gap-2.5 text-[0.95rem] text-crema/90">

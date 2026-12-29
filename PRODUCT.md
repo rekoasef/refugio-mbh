@@ -29,7 +29,7 @@ Visitors plan on the phone, often from a link shared in a chat, comparing with o
 
 ## Capabilities and Constraints
 
-- Facts from the Airbnb listing (fetched 2026-12-10): entire cabin, ~60 m² + large gallery, 1 private hectare; 4 guests, 2 bedrooms (queen; small room with 2 singles, no closet, best for kids), 3 beds, 1.5 baths.
+- Facts from the Airbnb listing (fetched 2026-12-10): entire cabin, ~60 m² + large gallery, 1 private hectare; 4 guests, 2 bedrooms (queen; small room with 2 singles, no closet, best for kids), 3 beds, 1.5 baths on Airbnb; the site says 1 bath in the house, the other is in the quincho (Santiago, 2026-12-28).
 - Pool among eucalyptus with a shallow wet deck ("playita húmeda"); quincho with bathroom and sound; fire pits; full gym; split AC; salamander wood stove; Starlink wifi (276 Mbps); well water, potable, with softener; washing machine; free parking.
 - Pets welcome, up to 3. Crib, high chair and baby bath on request.
 - Kitchen equipped for 4; coffee, tea, sugar, salt, oil provided; guests bring their food.
